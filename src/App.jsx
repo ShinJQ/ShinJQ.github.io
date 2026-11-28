@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   Award,
@@ -320,8 +320,8 @@ const projects = [
 
 const education = [
   {
-    period: "2022 - Present",
-    degree: "Ph.D. Candidate in Artificial Intelligence",
+    period: "2022 - 2026",
+    degree: "Ph.D. in Artificial Intelligence",
     school: "Chung-Ang University",
     advisor: "Prof. Eunwoo Kim",
     thesis:
@@ -408,7 +408,7 @@ function SectionTitle({ eyebrow, title, description }) {
   );
 }
 
-function Header({ page, setPage }) {
+function Header({ page }) {
   const items = [
     ["home", "Home"],
     ["academic", "Academic Contributions"],
@@ -419,16 +419,16 @@ function Header({ page, setPage }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <button onClick={() => setPage("home")} className="text-left">
+        <a href="/" className="text-left">
           <div className="text-sm font-semibold tracking-tight text-slate-950">JungKyoo Shin</div>
-          <div className="text-xs text-slate-500">AI Ph.D. Candidate</div>
-        </button>
+          <div className="text-xs text-slate-500">AI Researcher · Ph.D.</div>
+        </a>
 
         <nav className="flex flex-wrap items-center justify-end gap-2">
           {items.map(([key, label]) => (
-            <button
+            <a
               key={key}
-              onClick={() => setPage(key)}
+              href={key === "home" ? "/" : `/${key}/`}
               className={`rounded-full px-4 py-2 text-sm transition ${
                 page === key
                   ? "bg-slate-950 text-white"
@@ -436,7 +436,7 @@ function Header({ page, setPage }) {
               }`}
             >
               {label}
-            </button>
+            </a>
           ))}
         </nav>
       </div>
@@ -449,17 +449,18 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
-            <GraduationCap size={14} /> Ph.D. Candidate in Artificial Intelligence,
-            Chung-Ang University
+            <GraduationCap size={14} /> Ph.D. in Artificial Intelligence,
+            Chung-Ang University (2026)
           </p>
 
           <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-slate-950 md:text-7xl">
-            <span className="block">Multimodal</span>
+            <span className="block">JungKyoo Shin</span>
+            <span className="block text-3xl md:text-5xl">Multimodal</span>
             <span className="block">understanding for</span>
             <span className="block">real-world knowledge.</span>
           </h1>
@@ -513,7 +514,7 @@ function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, delay: 0.1 }}
           className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60"
@@ -715,7 +716,7 @@ function OthersSection({ standalone = false }) {
   );
 }
 
-function Home({ setPage }) {
+function Home() {
   const featuredPublications = publications.filter((publication) => publication.featured);
 
   return (
@@ -738,12 +739,12 @@ function Home({ setPage }) {
             ))}
           </div>
 
-          <button
-            onClick={() => setPage("academic")}
+          <a
+            href="/academic/"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white"
           >
             View Academic Contributions <ChevronRight size={16} />
-          </button>
+          </a>
         </section>
 
         <section>
@@ -758,12 +759,12 @@ function Home({ setPage }) {
             ))}
           </div>
 
-          <button
-            onClick={() => setPage("projects")}
+          <a
+            href="/projects/"
             className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-800 shadow-sm"
           >
             View Projects <ChevronRight size={16} />
-          </button>
+          </a>
         </section>
 
         <OthersSection />
@@ -858,13 +859,13 @@ function Footer() {
   );
 }
 
-export default function PortfolioPrototype() {
-  const [page, setPage] = useState("home");
+export default function PortfolioPrototype({ initialPage = "home" }) {
+  const page = initialPage;
 
   return (
     <div className="min-h-screen bg-white text-slate-950">
-      <Header page={page} setPage={setPage} />
-      {page === "home" ? <Home setPage={setPage} /> : null}
+      <Header page={page} />
+      {page === "home" ? <Home /> : null}
       {page === "academic" ? <AcademicContributions /> : null}
       {page === "projects" ? <ProjectsPage /> : null}
       {page === "others" ? <OthersPage /> : null}
