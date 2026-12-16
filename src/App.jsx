@@ -121,6 +121,24 @@ runSelfTests();
 
 const publications = [
   {
+    title: "Temporal Evidence Structuring for Long-Video Question Answering",
+    authors: "JungKyoo Shin, Eunwoo Kim",
+    venue: "AAAI 2027",
+    note: "Accepted · Main Technical Track",
+    category: "Multi-modal Representation Learning",
+    selected: true,
+    featured: true,
+    summary:
+      "A training-free framework that organizes question-relevant events into a temporal evidence trace before answering questions about long videos.",
+    visual: "Temporal evidence structuring for long-video question answering",
+    links: {
+      paper: "https://arxiv.org/abs/2612.21316",
+      code: "",
+      project: "",
+      bibtex: "",
+    },
+  },
+  {
     title: "Generative Modeling of Class Probability for Multi-Modal Representation Learning",
     authors: "JungKyoo Shin, Bumsoo Kim, Eunwoo Kim",
     venue: "CVPR 2025",
