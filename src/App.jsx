@@ -131,6 +131,7 @@ const publications = [
     summary:
       "A training-free framework that organizes question-relevant events into a temporal evidence trace before answering questions about long videos.",
     visual: "Temporal evidence structuring for long-video question answering",
+    figure: "figures/tes_aaai2027.png",
     links: {
       paper: "https://arxiv.org/abs/2612.21316",
       code: "",
